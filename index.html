@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Paper Generator</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="landing-page">
+        <header class="landing-header">
+            <div class="logo">
+                <img src="assets/images/logo.jpg" alt="Logo">
+                <h1>QPG</h1>
+            </div>
+            <nav class="landing-nav">
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn outline">Login</a>
+                <a href="register.html" class="btn primary">Register</a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </header>
+        
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="animated-text">Generate Custom Question Papers in Seconds</h1>
+                <p>Streamline your assessment creation process with our powerful question paper generator. Create unique, balanced papers tailored to your specific requirements.</p>
+                <div class="hero-buttons">
+                    <a href="register.html" class="btn primary btn-animated">Get Started</a>
+                    
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/images/hero-image.jpg" alt="Question Paper Generator">
+            </div>
+        </section>
+        
+        <section id="features" class="features-section">
+            <div class="section-header">
+                <h2>Key Features</h2>
+                <p>Everything you need to create perfect question papers</p>
+            </div>
+            
+            <div class="features-grid">
+                <a href="question-bank.html" class="feature-card-link">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Question Bank Management</h3>
+                        <p>Store and organize questions by subject, topic, and difficulty level.</p>
+                    </div>
+                </a>
+                <a href="generate-paper.html" class="feature-card-link">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-random"></i>
+                        </div>
+                        <h3>Paper Generation</h3>
+                        <p>Create unique papers with random question selection based on your criteria.</p>
+                    </div>
+                 </a> 
+                <a href="paper-templates.html" class="feature-card-link">    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-save"></i>
+                        </div>
+                        <h3>Templates and more Presets</h3>
+                        <p>Save your favorite paper configurations for future use.</p>
+                    </div>
+                </a>     
+                <a href="paper-history.html" class="feature-card-link">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <h3>Custom Paper and  History</h3>
+                        <p>Set marks distribution, difficulty levels, and question types.</p>
+                    </div>
+                </a>
+                
+                
+            </div>
+        </section>
+        
+        <section id="how-it-works" class="how-it-works-section">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Three simple steps to create the perfect question paper</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Build Your Question Bank</h3>
+                        <p>Add questions to your personal question bank with details like subject, topic, difficulty, and marks.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Configure Paper Settings</h3>
+                        <p>Set total marks, duration, difficulty distribution, and question type distribution.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Generate & Export</h3>
+                        <p>Generate your paper, preview it, and export as PDF or print directly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+            
+        <section id="contact" class="contact-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <p>Have questions or need assistance? Contact our support team.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <p>support@qpgenerator.com</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <p>+91 9874561230</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>123 Education Street, Learning City, TamilNadu</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send us a message</h3>
+                    <form action="api/contact.php" method="POST">
+                        <div class="form-group">
+                            <input type="text" id="contactName" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="contactEmail" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="contactSubject" name="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="contactMessage" name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn primary btn-animated">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="landing-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="assets/images/logo.jpg" alt="Logo">
+                    <h2>Question Paper Generator</h2>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#hero">Home</a></li>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#how-it-works">How It Works</a></li>
+                            
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Support</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">GDPR Compliance</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Question Paper Generator. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="assets/js/landing.js"></script>
+</body>
+</html>
+

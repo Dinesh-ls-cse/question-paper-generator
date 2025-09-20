@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper History - Question Paper Generator</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/images/logo.jpg" alt="Logo" class="logo">
+                <h2>QPG</h2>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="assets/images/avatar.jpg" alt="User Avatar" id="userAvatar">
+                </div>
+                <div class="user-info">
+                    <h3 id="sidebarUserName">User Name</h3>
+                    <p id="userRole">Teacher</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="question-bank.html">
+                            <i class="fas fa-database"></i>
+                            <span>Question Bank</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="generate-paper.html">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Generate Paper</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="paper-templates.html">
+                            <i class="fas fa-save"></i>
+                            <span>Templates</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="paper-history.html">
+                            <i class="fas fa-history"></i>
+                            <span>Paper History</span>
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="profile.html">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="content-header">
+                <div class="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search papers...">
+                </div>
+                
+                
+            </header>
+            
+            <div class="history-content">
+                <div class="content-header-actions">
+                    <h2><i class="fas fa-history"></i> Paper History</h2>
+                    
+                </div>
+                
+                <div class="filter-section">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="dateRangeFilter">Date Range:</label>
+                            <select id="dateRangeFilter" class="filter-select">
+                                <option value="all">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        <div class="filter-group" id="customDateContainer" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="startDate">Start Date:</label>
+                                    <input type="date" id="startDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="endDate">End Date:</label>
+                                    <input type="date" id="endDate">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label for="subjectFilter">Subject:</label>
+                            <select id="subjectFilter" class="filter-select">
+                                <option value="">All Subjects</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="examTypeFilter">Exam Type:</label>
+                            <select id="examTypeFilter" class="filter-select">
+                                <option value="">All Types</option>
+                                <option value="midterm">Midterm</option>
+                                <option value="final">Final</option>
+                                <option value="quiz">Quiz</option>
+                                <option value="practice">Practice</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-row">
+                        <div class="filter-group search-filter">
+                            <input type="text" id="searchPaper" placeholder="Search by paper title...">
+                            <button id="searchBtn" class="btn primary">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                        <div class="filter-actions">
+                            <button id="clearFiltersBtn" class="btn outline">
+                                <i class="fas fa-times"></i> Clear Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="history-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Total Papers</h3>
+                            <p id="totalPapers" class="counter">24</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>This Month</h3>
+                            <p id="monthPapers" class="counter">8</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Downloads</h3>
+                            <p id="totalDownloads" class="counter">56</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-print"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Printed</h3>
+                            <p id="totalPrinted" class="counter">18</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Paper Title</th>
+                                <th>Subject</th>
+                                <th>Date Created</th>
+                                <th>Exam Type</th>
+                                <th>Total Marks</th>
+                                <th>Duration</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td>Mathematics Final Exam 2023</td>
+                                <td>Mathematics</td>
+                                <td>15 May 2023</td>
+                                <td><span class="badge final">Final</span></td>
+                                <td>100</td>
+                                <td>120 mins</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="View Paper">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Paper">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Print Paper">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete Paper">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Physics Midterm Exam</td>
+                                <td>Physics</td>
+                                <td>10 Apr 2023</td>
+                                <td><span class="badge midterm">Midterm</span></td>
+                                <td>75</td>
+                                <td>90 mins</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="View Paper">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Paper">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Print Paper">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete Paper">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Biology Weekly Quiz</td>
+                                <td>Biology</td>
+                                <td>28 Mar 2023</td>
+                                <td><span class="badge quiz">Quiz</span></td>
+                                <td>25</td>
+                                <td>30 mins</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="View Paper">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Paper">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Print Paper">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete Paper">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Chemistry Practice Test</td>
+                                <td>Chemistry</td>
+                                <td>15 Mar 2023</td>
+                                <td><span class="badge practice">Practice</span></td>
+                                <td>50</td>
+                                <td>60 mins</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="View Paper">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Paper">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Print Paper">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete Paper">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>English Literature Test</td>
+                                <td>English</td>
+                                <td>02 Mar 2023</td>
+                                <td><span class="badge midterm">Midterm</span></td>
+                                <td>80</td>
+                                <td>100 mins</td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="btn-icon" title="View Paper">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Paper">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Print Paper">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete Paper">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination">
+                    <button class="pagination-btn" id="prevPage">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <div class="pagination-info">
+                        Page <span id="currentPage">1</span> of <span id="totalPages">3</span>
+                    </div>
+                    <button class="pagination-btn" id="nextPage">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Paper View Modal -->
+        <div id="paperViewModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="paperTitle">Paper Title</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="paper-preview">
+                        <div class="paper-header">
+                            <h2 id="previewPaperTitle">Mathematics Final Exam 2023</h2>
+                            <div class="paper-meta">
+                                <p>Subject: <span id="previewSubject">Mathematics</span></p>
+                                <p>Duration: <span id="previewDuration">120 minutes</span></p>
+                                <p>Total Marks: <span id="previewMarks">100</span></p>
+                                <p>Date: <span id="previewDate">15 May 2023</span></p>
+                            </div>
+                            <div class="paper-instructions">
+                                <h3>Instructions:</h3>
+                                <ul>
+                                    <li>Answer all questions.</li>
+                                    <li>Write your answers in the space provided.</li>
+                                    <li>Show all your working for full marks.</li>
+                                    <li>Non-programmable calculators are allowed.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="paper-content" id="paperContent">
+                            <!-- Paper content will be loaded here -->
+                            <p>Paper content preview will be shown here.</p>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn outline">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn outline">
+                            <i class="fas fa-print"></i> Print
+                        </button>
+                        <button class="btn primary">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate subject dropdown
+            const subjects = ["Mathematics", "Physics", "Chemistry", "Biology", "English", "History", "Geography"];
+            const subjectFilter = document.getElementById("subjectFilter");
+            
+            subjects.forEach(subject => {
+                let option = document.createElement("option");
+                option.value = subject.toLowerCase();
+                option.textContent = subject;
+                subjectFilter.appendChild(option);
+            });
+            
+            // Date range filter functionality
+            const dateRangeFilter = document.getElementById("dateRangeFilter");
+            const customDateContainer = document.getElementById("customDateContainer");
+            
+            dateRangeFilter.addEventListener("change", function() {
+                if (this.value === "custom") {
+                    customDateContainer.style.display = "block";
+                } else {
+                    customDateContainer.style.display = "none";
+                }
+            });
+            
+            // Paper view modal functionality
+            const viewButtons = document.querySelectorAll(".table-actions .btn-icon:first-child");
+            const paperViewModal = document.getElementById("paperViewModal");
+            const closeBtn = document.querySelector("#paperViewModal .close");
+            
+            viewButtons.forEach(button => {
+                button.addEventListener("click", function() {
+                    paperViewModal.style.display = "block";
+                    // Here you would load the paper content based on the paper ID
+                });
+            });
+            
+            closeBtn.addEventListener("click", function() {
+                paperViewModal.style.display = "none";
+            });
+            
+            window.addEventListener("click", function(event) {
+                if (event.target == paperViewModal) {
+                    paperViewModal.style.display = "none";
+                }
+            });
+            
+            // Add badge styling based on exam type
+            const badges = document.querySelectorAll(".badge");
+            badges.forEach(badge => {
+                const examType = badge.textContent.toLowerCase();
+                badge.classList.add(examType);
+            });
+        });
+    </script>
+    
+    <style>
+        .history-content {
+            padding: var(--spacing-lg);
+        }
+        
+        .history-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .history-table-container {
+            background-color: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .history-table th,
+        .history-table td {
+            padding: var(--spacing-md);
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .history-table th {
+            background-color: var(--bg-light);
+            font-weight: var(--font-semibold);
+            color: var(--text-dark);
+        }
+        
+        .history-table tr:hover {
+            background-color: var(--bg-light);
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: var(--font-xs);
+            font-weight: var(--font-medium);
+        }
+        
+        .badge.final {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .badge.midterm {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .badge.quiz {
+            background-color: rgba(33, 150, 243, 0.1);
+            color: var(--info-color);
+        }
+        
+        .badge.practice {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+        
+        .paper-preview {
+            background-color: var(--bg-white);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .paper-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .paper-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .paper-meta p {
+            margin: 0;
+        }
+        
+        .paper-instructions {
+            text-align: left;
+            margin-top: var(--spacing-lg);
+        }
+        
+        .paper-instructions h3 {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .paper-instructions ul {
+            list-style-type: disc;
+            margin-left: var(--spacing-xl);
+        }
+        
+        .paper-content {
+            text-align: left;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+        }
+    </style>
+</body>
+</html>
+

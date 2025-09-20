@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Bank - Question Paper Generator</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/images/logo.jpg" alt="Logo" class="logo">
+                <h2>QPG</h2>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="assets/images/avatar.jpg" alt="User Avatar" id="userAvatar">
+                </div>
+                <div class="user-info">
+                    <h3 id="sidebarUserName">User Name</h3>
+                    <p id="userRole">Teacher</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="question-bank.html">
+                            <i class="fas fa-database"></i>
+                            <span>Question Bank</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="generate-paper.html">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Generate Paper</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="paper-templates.html">
+                            <i class="fas fa-save"></i>
+                            <span>Templates</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="paper-history.html">
+                            <i class="fas fa-history"></i>
+                            <span>Paper History</span>
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="profile.html">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="content-header">
+                <div class="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search questions...">
+                </div>
+                
+                
+            </header>
+            
+            <div class="question-bank-content">
+                <div class="content-header-actions">
+                    <h2><i class="fas fa-database"></i> Question Bank</h2>
+                    <div class="action-buttons">
+                        <button  id="addQuestionBtn" class="btn primary">
+                            <i class="fas fa-plus"></i> Add Question
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="subjectFilter">Subject:</label>
+                            <select id="subjectFilter" class="filter-select">
+                                <option value="">All Subjects</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="topicFilter">Topic:</label>
+                            <select id="topicFilter" class="filter-select">
+                                <option value="">All Topics</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="difficultyFilter">Difficulty:</label>
+                            <select id="difficultyFilter" class="filter-select">
+                                <option value="">All Levels</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="typeFilter">Type:</label>
+                            <select id="typeFilter" class="filter-select">
+                                <option value="">All Types</option>
+                                <option value="mcq">Multiple Choice</option>
+                                <option value="short">Short Answer</option>
+                                <option value="long">Long Answer</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const subjects = {
+                            "mathematics": ["Algebra", "Geometry", "Calculus", "Trigonometry"],
+                            "physics": ["Mechanics", "Optics", "Thermodynamics", "Electromagnetism"],
+                            "chemistry": ["Organic", "Inorganic", "Physical", "Analytical"],
+                            "biology": ["Genetics", "Ecology", "Anatomy", "Microbiology"],
+                            "english": ["Grammar", "Literature", "Writing Skills"],
+                            "history": ["Ancient", "Medieval", "Modern"],
+                            "geography": ["Physical", "Human", "Environmental"]
+                        };
+                
+                        const subjectDropdown = document.getElementById("subjectFilter");
+                        const topicDropdown = document.getElementById("topicFilter");
+                
+                        // Populate subjects
+                        for (const subject in subjects) {
+                            let option = document.createElement("option");
+                            option.value = subject;
+                            option.textContent = subject.charAt(0).toUpperCase() + subject.slice(1); // Capitalize first letter
+                            subjectDropdown.appendChild(option);
+                        }
+                
+                        // Handle topic update on subject change
+                        subjectDropdown.addEventListener("change", function () {
+                            const selectedSubject = subjectDropdown.value;
+                            topicDropdown.innerHTML = '<option value="">All Topics</option>'; // Reset topics
+                
+                            if (selectedSubject && subjects[selectedSubject]) {
+                                subjects[selectedSubject].forEach(topic => {
+                                    let option = document.createElement("option");
+                                    option.value = topic.toLowerCase().replace(/\s+/g, "-"); // Convert spaces to hyphens
+                                    option.textContent = topic;
+                                    topicDropdown.appendChild(option);
+                                });
+                            }
+                        });
+                    });
+                </script>
+                
+                    <div class="filter-row">
+                        <div class="filter-group search-filter">
+                            <input type="text" id="searchQuestion" placeholder="Search questions...">
+                            <button id="searchBtn" class="btn primary">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                        <div class="filter-actions">
+                            <button id="clearFiltersBtn" class="btn outline">
+                                <i class="fas fa-times"></i> Clear Filters
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="questions-container">
+                    <div class="questions-header">
+                        <div class="questions-count">
+                            <span id="questionCount">0</span> questions found
+                        </div>
+                        <div class="questions-sort">
+                            <label for="sortQuestions">Sort by:</label>
+                            <select id="sortQuestions">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="subject">Subject</option>
+                                <option value="difficulty">Difficulty</option>
+                                <option value="marks">Marks</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="questions-list" id="questionsList">
+                        <!-- Questions will be loaded here -->
+                        <p class="no-questions">No questions found. Add some questions to get started.</p>
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="pagination-btn" id="prevPage" disabled>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <div class="pagination-info">
+                            Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+                        </div>
+                        <button class="pagination-btn" id="nextPage" disabled>
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Add Question Modal -->
+        <div id="questionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add New Question</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="questionForm">
+                        <input type="hidden" id="questionId" value="">
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="subject">Subject:</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Select Subject</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="topic">Topic:</label>
+                                <select id="topic" name="topic" required>
+                                    <option value="">Select Topic</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        
+                        
+                        <div class="form-group">
+                            <label for="questionText">Question:</label>
+                            <textarea id="questionText" name="questionText" rows="4" required></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="marks">Marks:</label>
+                                <input type="number" id="marks" name="marks" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="difficulty">Difficulty Level:</label>
+                                <select id="difficulty" name="difficulty" required>
+                                    <option value="easy">Easy</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="hard">Hard</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="questionType">Question Type:</label>
+                                <select id="questionType" name="questionType" required>
+                                    <option value="mcq">Multiple Choice</option>
+                                    <option value="short">Short Answer</option>
+                                    <option value="long">Long Answer</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="mcqOptions" class="form-group">
+                            <label>Options:</label>
+                            <div class="mcq-options-container">
+                                <div class="option-group">
+                                    <div class="option-input">
+                                        <input type="text" name="option[]" placeholder="Option 1" required>
+                                    </div>
+                                    <div class="option-radio">
+                                        <input type="radio" name="correctOption" value="0" required>
+                                        <label>Correct</label>
+                                    </div>
+                                </div>
+                                <div class="option-group">
+                                    <div class="option-input">
+                                        <input type="text" name="option[]" placeholder="Option 2" required>
+                                    </div>
+                                    <div class="option-radio">
+                                        <input type="radio" name="correctOption" value="1">
+                                        <label>Correct</label>
+                                    </div>
+                                </div>
+                                <div class="option-group">
+                                    <div class="option-input">
+                                        <input type="text" name="option[]" placeholder="Option 3" required>
+                                    </div>
+                                    <div class="option-radio">
+                                        <input type="radio" name="correctOption" value="2">
+                                        <label>Correct</label>
+                                    </div>
+                                </div>
+                                <div class="option-group">
+                                    <div class="option-input">
+                                        <input type="text" name="option[]" placeholder="Option 4" required>
+                                    </div>
+                                    <div class="option-radio">
+                                        <input type="radio" name="correctOption" value="3">
+                                        <label>Correct</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="option-actions">
+                                <button type="button" id="addOptionBtn" class="btn outline btn-sm">
+                                    <i class="fas fa-plus"></i> Add Option
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="answerSection" class="form-group">
+                            <label for="answerText">Answer/Solution (Optional):</label>
+                            <textarea id="answerText" name="answerText" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tags">Tags (comma separated):</label>
+                            <input type="text" id="tags" name="tags" placeholder="e.g., algebra, equations, important">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn outline" data-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn primary">Save Question</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Import Questions Modal -->
+        <div id="importModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Import Questions</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="import-tabs">
+                        <div class="tab-header">
+                            <button class="tab-btn active" data-tab="fileImport">File Import</button>
+                            <button class="tab-btn" data-tab="bulkText">Bulk Text</button>
+                        </div>
+                        <div class="tab-content">
+                            <div id="fileImport" class="tab-pane active">
+                                <p>Upload a CSV or Excel file with your questions.</p>
+                                <form id="fileImportForm">
+                                    <div class="form-group">
+                                        <label for="importFile">Select File:</label>
+                                        <div class="file-upload">
+                                            <input type="file" id="importFile" name="importFile" accept=".csv, .xlsx, .xls">
+                                            <label for="importFile" class="file-label">
+                                                <i class="fas fa-cloud-upload-alt"></i>
+                                                <span>Choose a file</span>
+                                            </label>
+                                            <span id="fileName">No file chosen</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="importSubject">Default Subject (if not in file):</label>
+                                        <input type="text" id="importSubject" name="importSubject">
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn outline" data-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn primary">Import Questions</button>
+                                    </div>
+                                </form>
+                                <div class="download-template">
+                                    <a href="assets/templates/question_import_template.csv" download>
+                                        <i class="fas fa-download"></i> Download Template
+                                    </a>
+                                </div>
+                            </div>
+                            <div id="bulkText" class="tab-pane">
+                                <p>Paste your questions in bulk format.</p>
+                                <form id="bulkTextForm">
+                                    <div class="form-group">
+                                        <label for="bulkTextArea">Questions (one per line):</label>
+                                        <textarea id="bulkTextArea" name="bulkTextArea" rows="10" placeholder="Format: Question | Subject | Topic | Marks | Difficulty | Type"></textarea>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn outline" data-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn primary">Import Questions</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="assets/js/question-bank.js"></script>
+</body>
+</html>
+
